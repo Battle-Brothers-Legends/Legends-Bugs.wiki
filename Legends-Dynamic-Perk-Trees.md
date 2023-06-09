@@ -11,11 +11,12 @@ Nevertheless, here's the **TL;DR** of what it does:
 	- Traits
 	- Enemy
 	- Class
-	- Magic (still disabled as of Legends 16.4.2)
+	- Magic (still disabled as of Legends 16.4.2, however some perktrees are classified as 'magic' still and exist in this category as such.)
 - Each background has a maximum number of Perk Trees they can get from each Perk Tree *Group*
 - A character will spawn with guaranteed Perk Trees defined for their background
 - If they have not reached the maximum number of Perk Trees allowed within a particular *Group*, they will get randomly selected Perk Trees from that *Group* until they reach the limit
 - Enemy, Class, and Magic Perk Trees are not guaranteed (they require a chance roll to be added) unless they are specifically guaranteed by the character's background
+- Perk trees can still be added post generation via scrolls, events or conversions.
 
 ## What are Perk Trees
 In Vanilla Battle Brothers, every character has the same standardised set of Perks they will be able to choose from.
@@ -47,7 +48,7 @@ These scripts are all stored in `scripts/config/` under the following file names
 - `z_perks_tree_enemy.nut`
 - `z_perks_tree_magic.nut`
 - `z_perks_tree_traits.nut`
-- `z_perks_tree_wweapons.nut`
+- `z_perks_tree_weapons.nut`
 
 The global functions that make up the Dynamic Perk Trees system are defined in `z_perks_tree.nut` in the same directory. We will be focusing most of this guide on the `GetDynamicPerkTree()` function from this script.
 
@@ -76,7 +77,7 @@ It will build both the character's *Perks* and *Attributes* (stats).
 		}
 		```
 	- As of 16.4.2, all character in Beast Hunters Origin get a modified version
-	- Some backgrounds may tweak individual values, e.g. Shiledmaidens have `Defense = 3`
+	- Some backgrounds may tweak individual values, e.g. Shieldmaidens have `Defense = 3`
 - `_map`
 	- The background's `m.PerkTreeDynamic`
 	- Determines which Perk Trees are guaranteed in each *Group* 
